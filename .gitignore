@@ -1,0 +1,21 @@
+# Executables
+*.exe
+*.out
+*.app
+
+# Object and compiled files
+*.o
+*.obj
+*.a
+*.so
+*.dll
+
+# IDE and editor files
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Build directories
+build/
+cmake-build-*/
