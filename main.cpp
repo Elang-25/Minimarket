@@ -1,63 +1,79 @@
 #include <iostream>
 #include <limits>
+#include "Produk/Produk.h"
+#include "Kategori/Kategori.h"
+#include "Transaksi/Transaksi.h"
+#include "Pelanggan/Pelanggan.h"
+#include "Laporan/Laporan.h"
+
 using namespace std;
 
-// Menu utama sementara.
-// Pemanggilan fungsi modul akan ditambahkan setelah kontrak ADT
-// dan nama fungsi disepakati seluruh anggota.
+int bacaPilihan() {
+    int pilihan;
+
+    while (true) {
+        cout << "Pilih menu: ";
+
+        if (cin >> pilihan) {
+            cin.ignore(numeric_limits<streamsize>::max(), '\n');
+            return pilihan;
+        }
+
+        cout << "Input tidak valid. Masukkan angka.\n";
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    }
+}
+
+void tampilMenuUtama() {
+    cout << "\n========================================\n";
+    cout << "       SISTEM MANAJEMEN MINIMARKET\n";
+    cout << "========================================\n";
+    cout << "1. Manajemen Produk\n";
+    cout << "2. Manajemen Kategori\n";
+    cout << "3. Transaksi dan Riwayat\n";
+    cout << "4. Antrean Pelanggan\n";
+    cout << "5. Undo Operasi\n";
+    cout << "6. Sorting Produk\n";
+    cout << "7. Laporan Minimarket\n";
+    cout << "0. Keluar\n";
+    cout << "========================================\n";
+}
 
 int main() {
     int pilihan;
 
     do {
-        cout << "\n========================================\n";
-        cout << "       SISTEM MANAJEMEN MINIMARKET\n";
-        cout << "========================================\n";
-        cout << "1. Manajemen Produk\n";
-        cout << "2. Manajemen Kategori\n";
-        cout << "3. Transaksi dan Riwayat\n";
-        cout << "4. Antrean Pelanggan\n";
-        cout << "5. Undo Operasi\n";
-        cout << "6. Sorting Produk\n";
-        cout << "7. Laporan Minimarket\n";
-        cout << "0. Keluar\n";
-        cout << "========================================\n";
-        cout << "Pilih menu: ";
-
-        if (!(cin >> pilihan)) {
-            cout << "Input harus berupa angka.\n";
-            cin.clear();
-            cin.ignore(numeric_limits<streamsize>::max(), '\n');
-            continue;
-        }
+        tampilMenuUtama();
+        pilihan = bacaPilihan();
 
         switch (pilihan) {
             case 1:
-                cout << "Modul Manajemen Produk belum diintegrasikan.\n";
+                menuProduk();
                 break;
             case 2:
-                cout << "Modul Manajemen Kategori belum diintegrasikan.\n";
+                menuKategori();
                 break;
             case 3:
-                cout << "Modul Transaksi dan Riwayat belum diintegrasikan.\n";
+                menuTransaksi();
                 break;
             case 4:
-                cout << "Modul Antrean Pelanggan belum diintegrasikan.\n";
+                menuPelanggan();
                 break;
             case 5:
-                cout << "Modul Undo belum diintegrasikan.\n";
+                menuUndo();
                 break;
             case 6:
-                cout << "Modul Sorting belum diintegrasikan.\n";
+                menuSorting();
                 break;
             case 7:
-                cout << "Modul Laporan belum diintegrasikan.\n";
+                menuLaporan();
                 break;
             case 0:
-                cout << "Program selesai.\n";
+                cout << "Terima kasih. Program selesai.\n";
                 break;
             default:
-                cout << "Pilihan tidak tersedia. Silakan coba lagi.\n";
+                cout << "Pilihan tidak tersedia. Silakan pilih 0 sampai 7.\n";
         }
 
     } while (pilihan != 0);
