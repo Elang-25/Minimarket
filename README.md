@@ -22,7 +22,7 @@ Aplikasi manajemen minimarket berbasis Command Line Interface (CLI) menggunakan 
 - Queue (Antrean pelanggan)
 - Stack (Undo operasi)
 
-Rincian struct dan aturan hubungan antar-modul terdapat pada `docs/Standar-ADT-dan-Struct.md`.
+Rincian struct dan aturan hubungan antar-modul terdapat pada `docs/Standar-ADT-dan-Struct.md`. Tutorial clone, branch, commit, push, Pull Request, dan kompilasi tersedia di `docs/Panduan-GitHub-Anggota.md`.
 
 ## Struktur Folder
 - `Produk/` — ADT dan implementasi produk
