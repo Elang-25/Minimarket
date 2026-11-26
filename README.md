@@ -15,8 +15,14 @@ Aplikasi manajemen minimarket berbasis Command Line Interface (CLI) menggunakan 
 | Satrio | Antrean Pelanggan dan Undo |
 | Haris | Sorting, Laporan, dan Pengujian |
 
-## Struktur Data
-Struktur data dan kontrak antar-ADT akan disepakati bersama sebelum implementasi modul dimulai. Rencana modul mencakup Singly Linked List, Multi Linked List, Doubly Linked List, Queue, dan Stack.
+## Struktur Data yang Direncanakan
+- Singly Linked List (Produk)
+- Multi Linked List (Kategori dan relasi produk)
+- Doubly Linked List (Riwayat transaksi)
+- Queue (Antrean pelanggan)
+- Stack (Undo operasi)
+
+Rincian struct dan aturan hubungan antar-modul terdapat pada `docs/Standar-ADT-dan-Struct.md`.
 
 ## Struktur Folder
 - `Produk/` — ADT dan implementasi produk
@@ -24,17 +30,32 @@ Struktur data dan kontrak antar-ADT akan disepakati bersama sebelum implementasi
 - `Transaksi/` — ADT transaksi dan riwayat
 - `Pelanggan/` — ADT antrean pelanggan dan Undo
 - `Laporan/` — sorting dan laporan
-- `main.cpp` — menu utama dan integrasi modul
+- `docs/` — standar ADT dan kesepakatan integrasi
+- `main.cpp` — menu utama dan pemanggilan menu modul
 
 ## Kompilasi
-Perintah kompilasi final akan ditambahkan setelah nama file dan antarmuka seluruh modul disepakati.
+Pastikan compiler C++ (misalnya g++) sudah terpasang. Jalankan perintah berikut dari folder utama repository:
 
-## Aturan Kolaborasi
-1. Kerjakan modul sesuai tanggung jawab masing-masing.
-2. Jangan mengubah kontrak ADT bersama tanpa koordinasi.
-3. Gunakan commit message yang menjelaskan perubahan.
-4. Integrasikan perubahan melalui branch atau Pull Request bila diperlukan.
-5. Uji kompilasi sebelum menggabungkan perubahan ke branch `main`.
+```bash
+g++ -std=c++11 -Wall -Wextra -pedantic main.cpp Produk/Produk.cpp Kategori/Kategori.cpp Transaksi/Transaksi.cpp Pelanggan/Pelanggan.cpp Laporan/Laporan.cpp -o minimarket
+```
 
-## Status
-Persiapan repository. Struktur `struct`, prototipe fungsi, dan alur data antar-modul masih dalam tahap kesepakatan.
+Jalankan program:
+
+- Windows: `minimarket.exe`
+- Linux/macOS: `./minimarket`
+
+Jika menambahkan file `.cpp` baru, masukkan file tersebut ke perintah kompilasi.
+
+## Alur Kolaborasi GitHub
+1. Ambil perubahan terbaru dari branch `main` sebelum mulai bekerja.
+2. Buat branch dengan nama yang menjelaskan modul atau tugas, misalnya `fitur-produk`.
+3. Kerjakan hanya modul yang menjadi tanggung jawab masing-masing.
+4. Commit perubahan dengan pesan yang jelas.
+5. Push branch ke GitHub, lalu buat Pull Request ke `main`.
+6. Pastikan program berhasil dikompilasi sebelum perubahan digabungkan.
+
+Hindari mengubah nama struct, field, atau fungsi bersama tanpa koordinasi. Jika kontrak ADT perlu diubah, diskusikan dahulu dengan anggota yang terdampak.
+
+## Status Pengerjaan
+Repository dan kerangka integrasi awal sudah tersedia. Menu utama sudah terhubung ke menu setiap modul dan dapat dikompilasi. Fungsi CRUD, transaksi, antrean, undo, sorting, dan laporan masih harus diimplementasikan oleh anggota sesuai pembagian tugas.
