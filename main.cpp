@@ -43,13 +43,16 @@ void tampilMenuUtama() {
 int main() {
     int pilihan;
 
+    ListProduk daftarProduk;
+    createListProduk(daftarProduk);
+
     do {
         tampilMenuUtama();
         pilihan = bacaPilihan();
 
         switch (pilihan) {
             case 1:
-                menuProduk();
+                menuProduk(daftarProduk);
                 break;
             case 2:
                 menuKategori();

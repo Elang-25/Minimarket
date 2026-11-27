@@ -17,6 +17,8 @@ struct ListProduk {
 };
 
 void createListProduk(ListProduk& list);
-void menuProduk();
+void menuProduk(ListProduk& list);
+Produk* cariProdukID(ListProduk& list, string id);
+void hapusSemuaProduk(ListProduk& list);
 
 #endif
