@@ -46,6 +46,9 @@ int main() {
     ListProduk daftarProduk;
     createListProduk(daftarProduk);
 
+    ListTransaksi daftarTransaksi;
+    createListTransaksi(daftarTransaksi);
+
     do {
         tampilMenuUtama();
         pilihan = bacaPilihan();
@@ -67,10 +70,10 @@ int main() {
                 menuUndo();
                 break;
             case 6:
-                menuSorting();
+                menuSorting(daftarProduk);
                 break;
             case 7:
-                menuLaporan();
+                menuLaporan(daftarProduk, daftarTransaksi);
                 break;
             case 0:
                 cout << "Terima kasih. Program selesai.\n";
