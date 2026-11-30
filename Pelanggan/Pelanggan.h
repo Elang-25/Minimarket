@@ -34,6 +34,19 @@ struct StackUndo {
 
 void createQueuePelanggan(QueuePelanggan& queue);
 void createStackUndo(StackUndo& stack);
+
+bool isQueuePelangganEmpty(const QueuePelanggan& queue);
+void enqueuePelanggan(QueuePelanggan& queue, const string& idPelanggan, const string& namaPelanggan);
+bool dequeuePelanggan(QueuePelanggan& queue, Pelanggan& pelangganKeluar);
+void tampilQueuePelanggan(const QueuePelanggan& queue);
+void clearQueuePelanggan(QueuePelanggan& queue);
+
+bool isStackUndoEmpty(const StackUndo& stack);
+void pushUndo(StackUndo& stack, const AksiUndo& aksi);
+bool popUndo(StackUndo& stack, AksiUndo& aksiKeluar);
+void tampilStackUndo(const StackUndo& stack);
+void clearStackUndo(StackUndo& stack);
+
 void menuPelanggan();
 void menuUndo();
 
