@@ -47,7 +47,8 @@ bool popUndo(StackUndo& stack, AksiUndo& aksiKeluar);
 void tampilStackUndo(const StackUndo& stack);
 void clearStackUndo(StackUndo& stack);
 
-void menuPelanggan();
+// Signature berubah: menerima antrean yang dipakai bersama menuTransaksi
+void menuPelanggan(QueuePelanggan& antrean);
 void menuUndo();
 
 #endif

@@ -49,6 +49,9 @@ int main() {
     ListTransaksi daftarTransaksi;
     createListTransaksi(daftarTransaksi);
 
+    QueuePelanggan antrean;
+    createQueuePelanggan(antrean);
+
     do {
         tampilMenuUtama();
         pilihan = bacaPilihan();
@@ -61,10 +64,10 @@ int main() {
                 menuKategori();
                 break;
             case 3:
-                menuTransaksi();
+                menuTransaksi(daftarTransaksi, daftarProduk, antrean);
                 break;
             case 4:
-                menuPelanggan();
+                menuPelanggan(antrean);
                 break;
             case 5:
                 menuUndo();
@@ -83,6 +86,10 @@ int main() {
         }
 
     } while (pilihan != 0);
+
+    // Bebaskan memori dinamis
+    clearQueuePelanggan(antrean);
+    hapusSemuaTransaksi(daftarTransaksi);
 
     return 0;
 }

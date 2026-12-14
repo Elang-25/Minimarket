@@ -178,10 +178,7 @@ void clearStackUndo(StackUndo& stack) {
     }
 }
 
-void menuPelanggan() {
-    QueuePelanggan queue;
-    createQueuePelanggan(queue);
-
+void menuPelanggan(QueuePelanggan& queue) {
     int pilihan;
     do {
         cout << "\n========================================\n";
@@ -221,7 +218,6 @@ void menuPelanggan() {
                 tampilQueuePelanggan(queue);
                 break;
             case 0:
-                clearQueuePelanggan(queue);
                 cout << "Kembali ke menu utama.\n";
                 break;
             default:
