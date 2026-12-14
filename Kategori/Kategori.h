@@ -21,32 +21,19 @@ struct ListKategori {
     Kategori* first;
 };
 
-// ---------- Inisialisasi & pencarian ----------
+// Kategori
 void createListKategori(ListKategori& list);
-Kategori* cariKategori(const ListKategori& list, const string& idKategori);
-Kategori* cariKategoriDariProduk(const ListKategori& list, const Produk* produk);
+Kategori* createKategori(string id, string nama);
+bool tambahKategori(ListKategori& list, string id, string nama);
+Kategori* cariKategori(ListKategori list, string id);
+bool hapusKategori(ListKategori& list, string id);
+void tampilKategori(ListKategori list);
 
-// ---------- Operasi kategori ----------
-bool tambahKategori(ListKategori& list, const string& id, const string& nama);
-bool ubahKategori(ListKategori& list, const string& id, const string& namaBaru);
-bool hapusKategori(ListKategori& list, const string& id);   // gagal jika masih punya produk
+// Relasi kategori - produk
+bool hubungkanProduk(Kategori* kat, Produk* prod);
+void tampilProdukByKategori(Kategori* kat);
+void lepasProdukDariSemuaKategori(ListKategori& list, Produk* prod);
 
-// ---------- Relasi kategori - produk ----------
-bool hubungkanProduk(ListKategori& list, const string& idKategori, Produk* produk);
-bool lepasProduk(ListKategori& list, Produk* produk);
-
-// DIPANGGIL MODUL PRODUK (Fino) SEBELUM delete node produk,
-// supaya tidak ada pointer relasi yang menggantung.
-void hapusRelasiProduk(ListKategori& list, Produk* produk);
-
-// ---------- Tampilan ----------
-void tampilKategori(const ListKategori& list);
-void tampilProdukKategori(const ListKategori& list, const string& idKategori);
-
-// ---------- Pembersihan memori ----------
-void hapusSemuaKategori(ListKategori& list);
-
-// ---------- Menu ----------
-void menuKategori(ListKategori& listKategori, ListProduk& listProduk);
+void menuKategori();
 
 #endif
