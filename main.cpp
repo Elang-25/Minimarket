@@ -19,6 +19,10 @@ int bacaPilihan() {
             return pilihan;
         }
 
+        if (cin.eof()) {        // input habis: keluar, jangan berulang terus
+            return 0;
+        }
+
         cout << "Input tidak valid. Masukkan angka.\n";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -46,6 +50,9 @@ int main() {
     ListProduk daftarProduk;
     createListProduk(daftarProduk);
 
+    ListKategori daftarKategori;
+    createListKategori(daftarKategori);
+
     ListTransaksi daftarTransaksi;
     createListTransaksi(daftarTransaksi);
 
@@ -61,7 +68,7 @@ int main() {
                 menuProduk(daftarProduk);
                 break;
             case 2:
-                menuKategori();
+                menuKategori(daftarKategori, daftarProduk);
                 break;
             case 3:
                 menuTransaksi(daftarTransaksi, daftarProduk, antrean);
@@ -90,6 +97,7 @@ int main() {
     // Bebaskan memori dinamis
     clearQueuePelanggan(antrean);
     hapusSemuaTransaksi(daftarTransaksi);
+    hapusSemuaKategori(daftarKategori);
 
     return 0;
 }

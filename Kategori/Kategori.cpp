@@ -19,6 +19,9 @@ int bacaPilihanKategori(const string& label) {
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             return pilihan;
         }
+        if (cin.eof()) {        // input habis: kembali, jangan berulang terus
+            return 0;
+        }
         cout << "Input tidak valid. Masukkan angka.\n";
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
